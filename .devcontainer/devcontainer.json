@@ -1,0 +1,9 @@
+{
+  "name": "Cost Estimation Agent",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "runArgs": [],
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
+}

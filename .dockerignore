@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+*.pyc
+node_modules
+.env
+tests
+infra
+src/frontend
+README.md
+.dockerignore
