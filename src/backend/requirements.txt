@@ -1,0 +1,4 @@
+agent-framework-foundry
+gradio
+azure-identity
+python-dotenv
