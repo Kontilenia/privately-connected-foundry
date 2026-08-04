@@ -51,6 +51,27 @@ param backendImageName string = 'costestimation-backend'
 @description('Tag of the backend image.')
 param backendImageTag string = 'latest'
 
+@description('Name of the Bastion public IP address.')
+param bastionPublicIpName string = 'bastion-pip'
+
+@description('Name of the Azure Bastion host.')
+param bastionHostName string = 'cost-estimation-bastion'
+
+@description('Name of the management virtual machine.')
+param managementVmName string = 'cost-estimation-mgnt-vm'
+
+@description('Administrator username for the management virtual machine.')
+param managementVmAdminUsername string = 'local-admin'
+
+@description('Name of the management virtual machine network interface.')
+param managementVmNicName string = 'cost-estimation-mgnt-vm475'
+
+@description('Name of the management virtual machine network security group.')
+param managementVmNsgName string = 'cost-estimation-mgnt-vm-nsg'
+
+@description('Name of the Container Apps private DNS zone.')
+param containerAppPrivateDnsZoneName string = 'thankfulbush-a35621e6.swedencentral.azurecontainerapps.io'
+
 module networking 'modules/networking.bicep' = {
   name: 'networking'
   params: {
@@ -59,6 +80,33 @@ module networking 'modules/networking.bicep' = {
     publicIPAddresses_nat_pip_name: publicIPAddresses_nat_pip_name
     publicIPAddresses_nat_public_ip_name: publicIPAddresses_nat_public_ip_name
     natGateways_foundry_nat_gateway_name: natGateways_foundry_nat_gateway_name
+  }
+}
+
+module managementVm 'modules/management-vm.bicep' = {
+  params: {
+    location: location
+    managementVmName: managementVmName
+    managementVmAdminUsername: managementVmAdminUsername
+    managementVmNicName: managementVmNicName
+    managementVmNsgName: managementVmNsgName
+    virtualNetworkId: networking.outputs.vnetId
+  }
+}
+
+module bastion 'modules/bastion.bicep' = {
+  params: {
+    location: location
+    bastionPublicIpName: bastionPublicIpName
+    bastionHostName: bastionHostName
+    virtualNetworkId: networking.outputs.vnetId
+  }
+}
+
+module containerAppPrivateDns 'modules/container-app-private-dns.bicep' = {
+  params: {
+    privateDnsZoneName: containerAppPrivateDnsZoneName
+    virtualNetworkId: networking.outputs.vnetId
   }
 }
 

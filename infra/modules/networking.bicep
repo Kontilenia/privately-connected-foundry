@@ -120,6 +120,18 @@ resource virtualNetworks_vnet_name_resource 'Microsoft.Network/virtualNetworks@2
         }
       }
       {
+        name: 'AzureBastionSubnet'
+        properties: {
+          addressPrefixes: [
+            '10.0.6.0/26'
+          ]
+          delegations: []
+          privateEndpointNetworkPolicies: 'Disabled'
+          privateLinkServiceNetworkPolicies: 'Enabled'
+          defaultOutboundAccess: false
+        }
+      }
+      {
         name: 'private-endpoints'
         properties: {
           addressPrefixes: [
