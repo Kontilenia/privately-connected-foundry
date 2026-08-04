@@ -103,13 +103,6 @@ module bastion 'modules/bastion.bicep' = {
   }
 }
 
-module containerAppPrivateDns 'modules/container-app-private-dns.bicep' = {
-  params: {
-    privateDnsZoneName: containerAppPrivateDnsZoneName
-    virtualNetworkId: networking.outputs.vnetId
-  }
-}
-
 module identity 'modules/identity.bicep' = {
   name: 'identity'
   params: {
@@ -141,6 +134,8 @@ module privateDns 'modules/privateDns.bicep' = {
     privateDnsZones_privatelink_openai_azure_com_name: privateDnsZones_privatelink_openai_azure_com_name
     privateDnsZones_privatelink_services_ai_azure_com_name: privateDnsZones_privatelink_services_ai_azure_com_name
     accounts_ais_costestimation_dev_name: accounts_ais_costestimation_dev_name
+    containerAppPrivateDnsZoneName: containerAppPrivateDnsZoneName
+    containerAppName: containerAppName
     vnetId: networking.outputs.vnetId
   }
 }
